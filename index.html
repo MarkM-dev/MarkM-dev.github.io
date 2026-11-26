@@ -513,6 +513,18 @@
       }
     }
 
+    /* A tag on the same line as the card's name; it drops under the name when the card is too narrow. */
+    .card-head-text:has(> .card-title-row) { flex: 1; }
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.18rem;
+    }
+    .card-title-row .card-title { margin-bottom: 0; }
+
     .card-go {
       display: inline-flex;
       align-items: center;
@@ -1184,14 +1196,16 @@
         </a>
 
         <a class="card" href="https://play.google.com/store/apps/details?id=app.moonpane" target="_blank" rel="noopener noreferrer" aria-label="MoonPane - moon phase widget for Android">
-          <span class="badge badge--soon">
-            <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>
-            Just Launched!
-          </span>
           <div class="card-head">
             <img class="card-icon" src="images/moonpane_logo.webp" alt="MoonPane app icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#2a3350,#0a0c13)'; this.removeAttribute('src');"/>
             <div class="card-head-text">
-              <div class="card-title">MoonPane</div>
+              <div class="card-title-row">
+                <div class="card-title">MoonPane</div>
+                <span class="badge badge--soon">
+                  <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>
+                  Just Launched!
+                </span>
+              </div>
               <div class="card-platform">
                 <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-android"/></svg>
                 Android App
