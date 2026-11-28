@@ -293,10 +293,10 @@
       gap: 1rem;
       grid-auto-rows: minmax(180px, auto);
     }
-    .grid-games { grid-template-columns: 1fr; }
-    .grid-games .card--featured { grid-column: auto; }
-    .grid-apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-apps .card--featured { grid-column: span 3; }
+    /* 6 tracks: featured apps sit side by side (3 + 3), regular apps three per row (2 + 2 + 2). */
+    .grid-apps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .grid-apps > .card { grid-column: span 2; }
+    .grid-apps > .card--featured { grid-column: span 3; }
     .grid-ext {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: minmax(0, auto);
@@ -639,6 +639,15 @@
       transform: rotate(0deg) translateY(-3px);
     }
 
+    /* Two featured cards side by side get narrow on small laptops: shrink the phone so the text keeps its room.
+       Phones (<= 620px) stack the phone under the text instead, so this only applies above that. */
+    @media (min-width: 621px) {
+      @container (max-width: 500px) {
+        .card--featured .card-inner { gap: 1rem; }
+        .card--featured .phone { width: 108px; }
+      }
+    }
+
     .card--tall {
       --card-pad: 1.5rem;
       grid-row: span 2;
@@ -756,7 +765,8 @@
 
     @media (max-width: 960px) {
       .grid-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-apps .card--featured { grid-column: span 2; }
+      .grid-apps > .card { grid-column: span 1; }
+      .grid-apps > .card--featured { grid-column: span 2; }
       .grid-ext { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-ext .card--tall { grid-row: span 1; grid-column: span 2; }
       .card--tall .stats { flex-direction: row; gap: 1.5rem; flex-wrap: wrap; }
@@ -776,6 +786,7 @@
       .section { margin-bottom: 1.8rem; }
       .section-grid { gap: 0.85rem; }
       .grid-apps, .grid-ext { grid-template-columns: 1fr; }
+      .grid-apps > .card, .grid-apps > .card--featured { grid-column: auto; }
       .grid-ext .card--tall { grid-row: auto; grid-column: auto; }
       .grid-ext .card--restricted { grid-column: auto; }
       .card, .card--featured, .card--tall { --card-pad: 1.15rem; }
@@ -876,13 +887,13 @@
 
   <div class="grid-wrap">
 
-    <section class="section" aria-label="Featured">
+    <section class="section" aria-label="Mobile Apps">
       <div class="section-head">
         <span class="section-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg>
+          <svg viewBox="0 0 24 24"><use href="#i-android"/></svg>
         </span>
-        <h2 class="section-title">Featured</h2>
-        <span class="section-count">1 Project</span>
+        <h2 class="section-title">Mobile Apps</h2>
+        <span class="section-count">7 Projects</span>
       </div>
       <div class="section-grid grid-apps">
         <a class="card card--featured" href="https://picture-menu.app/" target="_blank" rel="noopener noreferrer" aria-label="Picture Menu - translate any restaurant menu, see every dish, order in your language">
@@ -921,19 +932,6 @@
           </div>
         </a>
 
-      </div>
-    </section>
-
-    <section class="section" aria-label="Games">
-      <div class="section-head">
-        <span class="section-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>
-        </span>
-        <h2 class="section-title">Games</h2>
-        <span class="section-count">1 Project</span>
-      </div>
-      <div class="section-grid grid-games">
-
         <a class="card card--featured" href="https://spinitgame.com" target="_blank" rel="noopener noreferrer" aria-label="Spin It! - competitive swiping mobile game">
           <div class="card-inner">
             <div class="feature-text">
@@ -970,142 +968,6 @@
           </div>
         </a>
 
-      </div>
-    </section>
-
-    <section class="section" aria-label="Browser Extensions">
-      <div class="section-head">
-        <span class="section-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#i-extension"/></svg>
-        </span>
-        <h2 class="section-title">Browser Extensions</h2>
-        <span class="section-count">3 Projects</span>
-      </div>
-      <div class="section-grid grid-ext">
-
-        <a class="card card--tall" href="https://previews-app.com/" target="_blank" rel="noopener noreferrer" aria-label="Previews - hover previews and quality-of-life tools for Twitch, YouTube, and Kick">
-          <div class="card-head">
-            <img class="card-icon" src="images/previews_logo.webp" alt="Previews for Twitch, YouTube & Kick extension icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#9147ff,#5e2bff)'; this.removeAttribute('src');"/>
-            <div class="card-head-text">
-              <div class="card-title">Previews</div>
-              <div class="card-platform">
-                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
-                Browser Extension
-              </div>
-            </div>
-          </div>
-          <p class="card-desc">Live hover previews and quality-of-life tools for <strong style="color:var(--text)">Twitch</strong>, <strong style="color:var(--text)">YouTube</strong>, and <strong style="color:var(--text)">Kick</strong>. Sidebar favorites, FlashBang Defender, multi-stream, predictions sniper, and dozens more.</p>
-
-          <div class="stats">
-            <div class="stat-row">
-              <span class="stat-num">60,000+</span>
-              <span class="stat-label">Active Users</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-num">4.8 ★</span>
-              <span class="stat-label">Web Store Rating</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-num">Since '20</span>
-              <span class="stat-label">Maintained 6+ years</span>
-            </div>
-          </div>
-
-          <div class="card-foot">
-            <div class="badges">
-              <span class="badge">
-                <svg class="badge-icon icon-extension" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
-                Browser Extension
-              </span>
-              <span class="badge">
-                <svg class="badge-icon icon-chrome" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chrome"/></svg>
-                Chrome
-              </span>
-              <span class="badge">
-                <svg class="badge-icon icon-firefox" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-firefox"/></svg>
-                Firefox
-              </span>
-              <span class="badge">
-                <svg class="badge-icon icon-edge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edge"/></svg>
-                Edge
-              </span>
-            </div>
-            <span class="card-go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </span>
-          </div>
-        </a>
-
-        <a class="card" href="https://chromewebstore.google.com/detail/claude-status/iojceaomgledlapgeanpekcigmpcgmee" target="_blank" rel="noopener noreferrer" aria-label="Claude Status - browser extension showing whether Claude is up">
-          <div class="card-head">
-            <img class="card-icon" src="images/claudestatus_logo.webp" alt="Claude Status extension icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#d97757,#8f4a34)'; this.removeAttribute('src');"/>
-            <div class="card-head-text">
-              <div class="card-title">Claude Status</div>
-              <div class="card-platform">
-                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
-                Browser Extension
-              </div>
-            </div>
-          </div>
-          <p class="card-desc">Know if Claude is down/up - a live status badge in your toolbar, plus an optional dot inside claude.ai.</p>
-          <div class="card-foot">
-            <div class="badges">
-              <span class="badge">
-                <svg class="badge-icon icon-extension" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
-                Browser Extension
-              </span>
-              <span class="badge">
-                <svg class="badge-icon icon-chrome" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chrome"/></svg>
-                Chrome
-              </span>
-            </div>
-            <span class="card-go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </span>
-          </div>
-        </a>
-
-        <a class="card" href="https://chromewebstore.google.com/detail/mouse4-go-back-block/iidgdkjgmdgkdkjinkdmhannbmghjdgc" target="_blank" rel="noopener noreferrer" aria-label="Mouse4 Go-Back Block - Chrome extension">
-          <div class="card-head">
-            <img class="card-icon" src="images/mouse4_logo.webp" alt="Mouse4 Go-Back Block extension icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#3a3a3a,#1a1a1a)'; this.removeAttribute('src');"/>
-            <div class="card-head-text">
-              <div class="card-title">Mouse4 Go-Back Block</div>
-              <div class="card-platform">
-                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
-                Browser Extension
-              </div>
-            </div>
-          </div>
-          <p class="card-desc">Stops the browser from going back when you press Mouse4 - perfect when Mouse4 is your push-to-talk in Discord or Teamspeak.</p>
-          <div class="card-foot">
-            <div class="badges">
-              <span class="badge">
-                <svg class="badge-icon icon-extension" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
-                Browser Extension
-              </span>
-              <span class="badge">
-                <svg class="badge-icon icon-chrome" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chrome"/></svg>
-                Chrome
-              </span>
-            </div>
-            <span class="card-go" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <section class="section" aria-label="Mobile Apps">
-      <div class="section-head">
-        <span class="section-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><use href="#i-android"/></svg>
-        </span>
-        <h2 class="section-title">Mobile Apps</h2>
-        <span class="section-count">5 Projects</span>
-      </div>
-      <div class="section-grid grid-apps">
         <a class="card" href="https://play.google.com/store/apps/details?id=app.skymoment" target="_blank" rel="noopener noreferrer" aria-label="Sky Moment - stargazing alerts for Android">
           <div class="card-head">
             <img class="card-icon" src="images/skymoment_logo.webp" alt="Sky Moment app icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1c2a4a,#070a14)'; this.removeAttribute('src');"/>
@@ -1263,6 +1125,130 @@
           </div>
         </a>
 
+
+      </div>
+    </section>
+
+    <section class="section" aria-label="Browser Extensions">
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#i-extension"/></svg>
+        </span>
+        <h2 class="section-title">Browser Extensions</h2>
+        <span class="section-count">3 Projects</span>
+      </div>
+      <div class="section-grid grid-ext">
+
+        <a class="card card--tall" href="https://previews-app.com/" target="_blank" rel="noopener noreferrer" aria-label="Previews - hover previews and quality-of-life tools for Twitch, YouTube, and Kick">
+          <div class="card-head">
+            <img class="card-icon" src="images/previews_logo.webp" alt="Previews for Twitch, YouTube & Kick extension icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#9147ff,#5e2bff)'; this.removeAttribute('src');"/>
+            <div class="card-head-text">
+              <div class="card-title">Previews</div>
+              <div class="card-platform">
+                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
+                Browser Extension
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">Live hover previews and quality-of-life tools for <strong style="color:var(--text)">Twitch</strong>, <strong style="color:var(--text)">YouTube</strong>, and <strong style="color:var(--text)">Kick</strong>. Sidebar favorites, FlashBang Defender, multi-stream, predictions sniper, and dozens more.</p>
+
+          <div class="stats">
+            <div class="stat-row">
+              <span class="stat-num">60,000+</span>
+              <span class="stat-label">Active Users</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-num">4.8 ★</span>
+              <span class="stat-label">Web Store Rating</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-num">Since '20</span>
+              <span class="stat-label">Maintained 6+ years</span>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <div class="badges">
+              <span class="badge">
+                <svg class="badge-icon icon-extension" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
+                Browser Extension
+              </span>
+              <span class="badge">
+                <svg class="badge-icon icon-chrome" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chrome"/></svg>
+                Chrome
+              </span>
+              <span class="badge">
+                <svg class="badge-icon icon-firefox" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-firefox"/></svg>
+                Firefox
+              </span>
+              <span class="badge">
+                <svg class="badge-icon icon-edge" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edge"/></svg>
+                Edge
+              </span>
+            </div>
+            <span class="card-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a class="card" href="https://chromewebstore.google.com/detail/claude-status/iojceaomgledlapgeanpekcigmpcgmee" target="_blank" rel="noopener noreferrer" aria-label="Claude Status - browser extension showing whether Claude is up">
+          <div class="card-head">
+            <img class="card-icon" src="images/claudestatus_logo.webp" alt="Claude Status extension icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#d97757,#8f4a34)'; this.removeAttribute('src');"/>
+            <div class="card-head-text">
+              <div class="card-title">Claude Status</div>
+              <div class="card-platform">
+                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
+                Browser Extension
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">Know if Claude is down/up - a live status badge in your toolbar, plus an optional dot inside claude.ai.</p>
+          <div class="card-foot">
+            <div class="badges">
+              <span class="badge">
+                <svg class="badge-icon icon-extension" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
+                Browser Extension
+              </span>
+              <span class="badge">
+                <svg class="badge-icon icon-chrome" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chrome"/></svg>
+                Chrome
+              </span>
+            </div>
+            <span class="card-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a class="card" href="https://chromewebstore.google.com/detail/mouse4-go-back-block/iidgdkjgmdgkdkjinkdmhannbmghjdgc" target="_blank" rel="noopener noreferrer" aria-label="Mouse4 Go-Back Block - Chrome extension">
+          <div class="card-head">
+            <img class="card-icon" src="images/mouse4_logo.webp" alt="Mouse4 Go-Back Block extension icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#3a3a3a,#1a1a1a)'; this.removeAttribute('src');"/>
+            <div class="card-head-text">
+              <div class="card-title">Mouse4 Go-Back Block</div>
+              <div class="card-platform">
+                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
+                Browser Extension
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">Stops the browser from going back when you press Mouse4 - perfect when Mouse4 is your push-to-talk in Discord or Teamspeak.</p>
+          <div class="card-foot">
+            <div class="badges">
+              <span class="badge">
+                <svg class="badge-icon icon-extension" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-extension"/></svg>
+                Browser Extension
+              </span>
+              <span class="badge">
+                <svg class="badge-icon icon-chrome" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chrome"/></svg>
+                Chrome
+              </span>
+            </div>
+            <span class="card-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </a>
 
       </div>
     </section>
