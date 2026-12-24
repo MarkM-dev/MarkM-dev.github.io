@@ -635,6 +635,7 @@
       background: rgba(0,0,0,0.5);
       transform: translateX(-50%);
     }
+    .phone--labbit { background: #0E7C7B; }
     .card--featured:hover .phone {
       transform: rotate(0deg) translateY(-3px);
     }
@@ -765,6 +766,7 @@
     .card:nth-child(8) { animation-delay: 0.60s; }
     .card:nth-child(9) { animation-delay: 0.66s; }
     .card:nth-child(10) { animation-delay: 0.72s; }
+    .card:nth-child(11) { animation-delay: 0.78s; }
 
     @media (max-width: 960px) {
       .grid-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -860,6 +862,7 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L4.5 13.5h6L9 22l8.5-11.5h-6L13 2z"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-1.8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path fill="currentColor" d="M19.8 18.4 14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></symbol>
     <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></symbol>
   </defs>
 </svg>
@@ -898,7 +901,7 @@
           <svg viewBox="0 0 24 24"><use href="#i-android"/></svg>
         </span>
         <h2 class="section-title">Mobile Apps</h2>
-        <span class="section-count">10 Projects</span>
+        <span class="section-count">11 Projects</span>
       </div>
       <div class="section-grid grid-apps">
         <a class="card card--featured" href="https://picture-menu.app/" target="_blank" rel="noopener noreferrer" aria-label="Picture Menu - translate any restaurant menu, see every dish, order in your language">
@@ -937,15 +940,15 @@
           </div>
         </a>
 
-        <a class="card card--featured" href="https://spinitgame.com" target="_blank" rel="noopener noreferrer" aria-label="Spin It! - competitive swiping mobile game">
+        <a class="card card--featured" href="https://play.google.com/store/apps/details?id=app.labbit" target="_blank" rel="noopener noreferrer" aria-label="Labbit - science experiments to do with your kids, for Android">
           <div class="card-inner">
             <div class="feature-text">
               <div class="feature-head">
-                <img class="feature-icon" src="images/spinit_logo.webp" alt="Spin It! app icon" loading="lazy" onerror="this.onerror=null; this.removeAttribute('src');"/>
-                <h3 class="feature-title">Spin It!</h3>
+                <img class="feature-icon" src="images/labbit_logo.webp" alt="Labbit app icon" loading="lazy" onerror="this.onerror=null; this.removeAttribute('src');"/>
+                <h3 class="feature-title">Labbit</h3>
               </div>
               <p class="feature-tag">
-                <strong>Competitive swiping</strong> - how fast can you swipe? One cube. One arrow. Build combos, dominate global & friends leaderboards.
+                <strong>Real science, at home, together</strong> - 90 illustrated experiments to do with your kids, using things you already have. A safety card for every one, big picture cards the whole family can follow, and a lab book of what you discovered.
               </p>
               <div class="card-foot">
                 <div class="badges">
@@ -954,12 +957,12 @@
                     Android
                   </span>
                   <span class="badge">
-                    <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
-                    Browser
+                    <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flask"/></svg>
+                    Education
                   </span>
                   <span class="badge">
-                    <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gamepad"/></svg>
-                    Mobile Game
+                    <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                    Family
                   </span>
                 </div>
                 <span class="card-go" aria-hidden="true">
@@ -967,8 +970,8 @@
                 </span>
               </div>
             </div>
-            <div class="phone" aria-hidden="true">
-              <img src="images/spinit_phone.webp" alt="Spin It! game on a phone" loading="lazy" onerror="this.style.display='none'"/>
+            <div class="phone phone--labbit" aria-hidden="true">
+              <img src="images/labbit_phone.webp" alt="The Labbit bunny on a phone" loading="lazy" onerror="this.style.display='none'"/>
             </div>
           </div>
         </a>
@@ -1151,6 +1154,35 @@
               <span class="badge">
                 <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
                 Social
+              </span>
+            </div>
+            <span class="card-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a class="card" href="https://spinitgame.com" target="_blank" rel="noopener noreferrer" aria-label="Spin It! - competitive swiping mobile game">
+          <div class="card-head">
+            <img class="card-icon" src="images/spinit_logo.webp" alt="Spin It! app icon" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#00E5FF,#0d8eff)'; this.removeAttribute('src');"/>
+            <div class="card-head-text">
+              <div class="card-title">Spin It!</div>
+              <div class="card-platform">
+                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gamepad"/></svg>
+                Mobile Game
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">Competitive swiping - how fast can you swipe? One cube, one arrow. Build combos and climb the global and friends leaderboards.</p>
+          <div class="card-foot">
+            <div class="badges">
+              <span class="badge">
+                <svg class="badge-icon icon-android" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-android"/></svg>
+                Android
+              </span>
+              <span class="badge">
+                <svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
+                Browser
               </span>
             </div>
             <span class="card-go" aria-hidden="true">
